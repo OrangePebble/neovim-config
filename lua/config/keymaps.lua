@@ -344,9 +344,12 @@ end, { desc = "Resume search" })
 local excluded_files_and_dirs = {}
 local cwd_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
 if string.match(cwd_name, ".*ddad.*") then
-	vim.list_extend(excluded_files_and_dirs, { "tools/env_simulator/ASTAS_DATA" })
+	vim.list_extend(
+		excluded_files_and_dirs,
+		{ "tools/env_simulator/ASTAS_DATA", "tools/env_simulator/modules/stochastic_cognitive_model/module/driverUrban" }
+	)
 elseif string.match(cwd_name, ".*env_simulator.*") then
-	vim.list_extend(excluded_files_and_dirs, { "ASTAS_DATA" })
+	vim.list_extend(excluded_files_and_dirs, { "ASTAS_DATA", "modules/stochastic_cognitive_model/module/driverUrban" })
 end
 keymap("n", "<leader>sf", function()
 	---@type snacks.picker.smart.Config

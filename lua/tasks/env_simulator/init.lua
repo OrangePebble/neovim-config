@@ -167,6 +167,13 @@ local compile_commands = {
 				["-ftree-loop-vectorize"] = true,
 			}
 			for _, entry in ipairs(database) do
+				-- Resolve source files through Bazel's execution-root symlinks.
+				local source_path = entry.file
+				if source_path:sub(1, 1) ~= "/" then
+					source_path = vim.fs.joinpath(entry.directory, source_path)
+				end
+				entry.file = vim.uv.fs_realpath(source_path) or source_path
+
 				entry.arguments = vim.tbl_filter(function(flag)
 					return not unsupported_flags[flag]
 				end, entry.arguments)
