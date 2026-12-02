@@ -346,7 +346,10 @@ local cwd_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
 if string.match(cwd_name, ".*ddad.*") then
 	vim.list_extend(
 		excluded_files_and_dirs,
-		{ "tools/env_simulator/ASTAS_DATA", "tools/env_simulator/modules/stochastic_cognitive_model/module/driverUrban" }
+		{
+			"tools/env_simulator/ASTAS_DATA",
+			"tools/env_simulator/modules/stochastic_cognitive_model/module/driverUrban",
+		}
 	)
 elseif string.match(cwd_name, ".*env_simulator.*") then
 	vim.list_extend(excluded_files_and_dirs, { "ASTAS_DATA", "modules/stochastic_cognitive_model/module/driverUrban" })
@@ -855,8 +858,11 @@ keymap("n", "<leader>rt", function()
 	require("overseer").toggle({ enter = false })
 end, { desc = "Toggle task list and outputs" })
 
---== AI (pi)
-keymap({ "n", "x" }, "<leader>a", require("config.pi").prompt, { desc = "Prompt AI (pi)" })
+--== AI
+keymap({ "n", "x" }, "<leader>a", function()
+	require("lazy").load({ plugins = { "vim-slime" } })
+	require("config.ai").prompt()
+end, { desc = "Prompt AI" })
 
 --== Change
 keymap(

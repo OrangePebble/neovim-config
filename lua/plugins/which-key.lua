@@ -317,7 +317,7 @@ return {
 			{ "<leader>rS", icon = { icon = "", color = "azure" } },
 		})
 
-		-- pi AI agent
+		-- AI agents
 		which_key.add({
 			{ "<leader>a", mode = { "n", "x" }, icon = { icon = "󰚩", color = "green" } },
 		})

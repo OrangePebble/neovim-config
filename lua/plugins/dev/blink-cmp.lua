@@ -66,8 +66,8 @@ return {
 				lua = { inherit_defaults = true, "lazydev" },
 				-- dap includes omni
 				["dap-repl"] = { "dap" },
-				-- Pi's Snacks.input prompt enables only its @context source.
-				["snacks_input"] = { "pi_context" },
+				-- The AI prompt enables only its {context} source.
+				["snacks_input"] = { "ai_context" },
 			},
 			providers = {
 				cmdline = {
@@ -85,9 +85,9 @@ return {
 						return items
 					end,
 				},
-				pi_context = {
-					name = "Pi context",
-					module = "config.pi",
+				ai_context = {
+					name = "AI context",
+					module = "config.ai",
 					score_offset = 100,
 				},
 				lazydev = {
@@ -136,8 +136,8 @@ return {
 			-- Blink supports a sorts function, but its type annotation only lists arrays.
 			---@diagnostic disable-next-line: assign-type-mismatch
 			sorts = function()
-				-- Preserve the configured @context order in Pi's prompt.
-				if vim.bo.filetype == "snacks_input" and vim.b.pi_context_input == true then
+				-- Preserve the configured {context} order in the AI prompt.
+				if vim.bo.filetype == "snacks_input" and vim.b.ai_context_input == true then
 					return { "sort_text", "score", "label" }
 				end
 				return { "score", "sort_text", "label" }

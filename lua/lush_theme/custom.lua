@@ -607,6 +607,10 @@ local theme = lush(function(injected_functions)
 
     -- satellite.nvim
     SatelliteBar { bg = bg4 },
+
+    -- Custom AI prompt and picker
+    AiContextReference { sym"@lsp.type.enum" },
+    AiSelectedInstance { FloatTitle },
   }
 end)
 

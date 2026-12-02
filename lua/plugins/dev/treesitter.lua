@@ -3,6 +3,9 @@ return {
 	branch = "main",
 	build = ":TSUpdate",
 	lazy = false,
+	dependencies = {
+		{ "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
+	},
 	config = function()
 		vim.api.nvim_create_autocmd("User", {
 			pattern = "TSUpdate",
