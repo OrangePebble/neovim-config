@@ -2,9 +2,21 @@
 return {
 	"mrjones2014/smart-splits.nvim",
 	lazy = false,
+	dependencies = {
+		{ "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+	},
 	opts = {
-		at_edge = "stop",
-		cursor_follows_swapped_bufs = true,
-		default_amount = 1,
+		mux = {
+			backend = "smart-splits-backend-tmux",
+		},
+		move = {
+			at_edge = "stop",
+		},
+		swap = {
+			move_cursor = true,
+		},
+		resize = {
+			amount = 1,
+		},
 	},
 }
