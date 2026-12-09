@@ -11,9 +11,9 @@ function M.select_config()
 	local co = coroutine.running()
 	local special_config = "env_simulator_clang with debug flags"
 	picker.select_one({
-    "env_simulator_release_gcc12",
+		"env_simulator_release_gcc12",
 		"env_simulator_release",
-    "env_simulator_clang",
+		"env_simulator_clang",
 		special_config,
 		"env_simulator_debug",
 		"env_simulator_debug_gcc12",
@@ -48,6 +48,7 @@ function M.select_override_repositories()
 		-- { "stochastics_library", "/home/pedro/projects/stochastics-library" },
 		-- { "road_logic_suite", "/home/pedro/projects/road-logic-suite" },
 		-- { "gt_gen_core_default", "/home/pedro/projects/gt-gen-core" },
+		-- { "gecco_default", "/home/pedro/projects/gecco" },
 		-- { "open_scenario_engine", "/home/pedro/projects/openscenario1_engine/engine" },
 	}
 	if #available_repositories == 0 then
